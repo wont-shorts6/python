@@ -1,0 +1,36 @@
+import random
+
+def get_random_year():
+    return random.randint(1930, 1950)
+
+def main():
+    bye_count = 0
+    
+    print('ЧЕГО СКАЗАТЬ-ТО ХОТЕЛ, МИЛОК?!')
+    
+    while True:
+        user_input = input('> ').strip()
+        
+        # Проверяем, состоит ли строка только из "ПОКА!" (возможно, с пробелами)
+        parts = user_input.split()
+        all_poka = len(parts) > 0 and all(part == 'ПОКА!' for part in parts)
+        
+        if all_poka:
+            bye_count += 1
+            if bye_count >= 3:
+                print('ДО СВИДАНИЯ, МИЛЫЙ!')
+                break
+            else:
+                year = get_random_year()
+                print(f'НЕТ, НИ РАЗУ С {year} ГОДА!')
+        else:
+            bye_count = 0  # Сбрасываем счётчик, если сказали не "ПОКА!"
+            
+            if user_input and user_input == user_input.upper():
+                year = get_random_year()
+                print(f'НЕТ, НИ РАЗУ С {year} ГОДА!')
+            else:
+                print('АСЬ?! ГОВОРИ ГРОМЧЕ, ВНУЧЕК!')
+
+if __name__ == '__main__':
+    main()
